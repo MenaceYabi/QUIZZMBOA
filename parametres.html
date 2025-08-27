@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paramètres - Quiz Cameroun</title>
+  <link rel="stylesheet" href="asset/css/parametres.css" />
+</head>
+<body>
+  <div class="settings-container">
+    <h1>Paramètres</h1>
+
+    <div class="setting-item">
+      <label for="langue">Langue :</label>
+      <select id="langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="setting-item">
+      <label for="theme">Thème :</label>
+      <select id="theme">
+        <option value="light">Clair</option>
+        <option value="dark">Sombre</option>
+      </select>
+    </div>
+
+    <div class="setting-item">
+      <label for="sound">Son :</label>
+      <input type="checkbox" id="sound" />
+    </div>
+
+    <div class="setting-item">
+      <label for="notifications">Notifications :</label>
+      <input type="checkbox" id="notifications" />
+    </div>
+
+    <div class="setting-item">
+      <button id="reset">🔄 Réinitialiser les scores</button>
+    </div>
+
+    <div class="setting-item about">
+      <h3>À propos</h3>
+      <p>Quiz Culture Camerounaise<br/>Version 1.0<br/>Développé par Biaga Yohan</p>
+    </div>
+
+    <div class="back-btn">
+      <button onclick="window.history.back()">⬅ Retour</button>
+    </div>
+  </div>
+
+  <script src="asset/javascript/parametres.js"></script>
+</body>
+</html>

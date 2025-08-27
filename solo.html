@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Moderne</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #2e026d, #0f0f0f);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      width: 400px;
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    .progress {
+      display: flex;
+      height: 10px;
+      background: #333;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress div {
+      height: 100%;
+    }
+    .question {
+      font-size: 20px;
+      margin: 20px 0;
+    }
+    .answers button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #2e2e2e;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .answers button.correct { background: #1e7a1e; }
+    .answers button.wrong { background: #a32323; }
+    .next-btn {
+      margin-top: 15px;
+      padding: 12px;
+      background: orange;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .hidden { display: none; }
+    .result {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+    .ratee {
+      background: #262626;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .doc {
+      display: none;
+      background: #333;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 5px;
+      font-size: 14px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="progress" id="progressBar"></div>
+    <div id="quiz">
+      <div class="question" id="question">Question ici</div>
+      <div class="answers" id="answers"></div>
+      <button class="next-btn hidden" onclick="nextQuestion()">Suivant</button>
+    </div>
+    <div id="result" class="hidden"></div>
+    <div id="ratees" class="hidden"></div>
+  </div>
+
+  <script>
+    let questions = [
+      { q: "Quelle planète est connue comme la planète rouge ?", 
+        options: ["Mars", "Vénus", "Jupiter", "Saturne"], 
+        answer: "Mars",
+        doc: "Mars est appelée planète rouge à cause de l’oxyde de fer. Elle possède deux petites lunes : Phobos et Déimos. Sa surface est rocheuse et couverte de poussière. Elle est la quatrième planète du système solaire. De nombreuses missions spatiales l’explorent pour chercher des traces de vie."
+      },
+      { q: "Quelle est la capitale du Cameroun ?", 
+        options: ["Douala", "Yaoundé", "Garoua", "Bafoussam"], 
+        answer: "Yaoundé",
+        doc: "Yaoundé est la capitale politique du Cameroun. Elle est située dans la région du Centre. Elle abrite les institutions principales comme la présidence. La ville est construite sur plusieurs collines. Elle est aussi un grand centre culturel et éducatif."
+      },
+      {
+        q: "Quel est le plus grand océan du monde ?", 
+        options: ["Atlantique", "Indien", "Arctique", "Pacifique"], 
+        answer: "Pacifique",
+        doc: "L’océan Pacifique est le plus vaste et profond des océans. Il couvre environ 63 millions de km². Il s’étend entre l’Asie, l’Australie et les Amériques. Sa profondeur moyenne est de 4 280 mètres. Il abrite une grande biodiversité marine."
+      },
+      { q: "Quelle est la capitale de la France ?", 
+        options: ["Berlin", "Madrid", "Paris", "Rome"], 
+        answer: "Paris",
+        doc: "Paris est la capitale de la France depuis le 6ème siècle. Elle est connue pour ses monuments emblématiques comme la Tour Eiffel. La ville est un centre culturel, artistique et économique majeur. Elle compte environ 2,1 millions d’habitants dans sa ville intramuros."
+      },
+      {
+        q: "Quel est le plus grand désert du monde ?", 
+        options: ["Sahara", "Gobi", "Kalahari", "Atacama"], 
+        answer: "Sahara",
+        doc: "Le Sahara est le plus grand désert chaud du monde. Il s’étend sur environ 9,2 millions de km². Il couvre plusieurs pays d’Afrique du Nord. Le climat y est extrêmement aride avec très peu de précipitations. Sa faune et sa flore sont adaptées aux conditions désertiques."
+      },
+      { q: "Quel est le plus grand pays du monde ?", 
+        options: ["Canada", "Chine", "Russie", "États-Unis"], 
+        answer: "Russie",
+        doc: "La Russie est le plus grand pays du monde par sa superficie. Elle couvre environ 17,1 millions de km². Elle s’étend sur deux continents : l’Europe et l’Asie. Sa capitale est Moscou. La Russie possède une grande diversité de paysages et de climats."
+      },
+      { q: "Quel est l'élément chimique le plus léger ?", 
+        options: ["Hydrogène", "Hélium", "Lithium", "Béryllium"], 
+        answer: "Hydrogène",
+        doc: "L’hydrogène est l’élément chimique le plus léger et le plus abondant dans l’univers. Il a pour symbole H et un numéro atomique de 1. Il est incolore, inodore et insipide à température ambiante. L’hydrogène est utilisé comme carburant dans les fusées et dans la production d’énergie."
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let ratees = [];
+
+    function loadQuestion() {
+      document.getElementById("question").innerText = questions[current].q;
+      let answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+      questions[current].options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(btn, opt);
+        answersDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(button, answer) {
+      let correct = questions[current].answer;
+      let progress = document.getElementById("progressBar");
+      if (answer === correct) {
+        button.classList.add("correct");
+        score++;
+        progress.innerHTML += `<div style="width:${100/questions.length}%; background:green;"></div>`;
+      } else {
+        button.classList.add("wrong");
+        progress.innerHTML += `<div style="width:${100/questions.length}%; background:red;"></div>`;
+        ratees.push(questions[current]);
+      }
+      Array.from(document.getElementById("answers").children).forEach(b => b.disabled = true);
+      document.querySelector(".next-btn").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < questions.length) {
+        loadQuestion();
+        document.querySelector(".next-btn").classList.add("hidden");
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz").classList.add("hidden");
+      let resultDiv = document.getElementById("result");
+      resultDiv.classList.remove("hidden");
+      resultDiv.innerHTML = `
+        <p class="result">Score : ${score} / ${questions.length}</p>
+        <button onclick="showRatees()">Consulter questions ratées</button>
+      `;
+    }
+
+    function showRatees() {
+      let rateeDiv = document.getElementById("ratees");
+      rateeDiv.classList.remove("hidden");
+      rateeDiv.innerHTML = "<h3>Questions ratées :</h3>";
+      ratees.forEach((q, i) => {
+        let block = document.createElement("div");
+        block.className = "ratee";
+        block.innerHTML = `❌ ${q.q}`;
+        block.onclick = () => toggleDoc(i);
+        let doc = document.createElement("div");
+        doc.className = "doc";
+        doc.id = "doc-"+i;
+        doc.innerHTML = `<p><b>Bonne réponse :</b> ${q.answer}</p><p>${q.doc}</p>`;
+        rateeDiv.appendChild(block);
+        rateeDiv.appendChild(doc);
+      });
+    }
+
+    <!-- Ajout dans la fonction showResult() -->
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  let resultDiv = document.getElementById("result");
+  resultDiv.classList.remove("hidden");
+  resultDiv.innerHTML = `
+    <p class="result">Score : ${score} / ${questions.length}</p>
+    <button onclick="showRatees()">Consulter questions ratées</button>
+    <button id="shareScoreBtn" class="next-btn">Partager mon score</button>
+  `;
+
+  // Ajouter l'événement pour partager le score
+  document.getElementById("shareScoreBtn").addEventListener("click", () => {
+    let sharedQuizzes = JSON.parse(localStorage.getItem("sharedQuizzes")) || [];
+
+    sharedQuizzes.push({
+      score: score,
+      total: questions.length,
+      correctQuestions: questions.filter(q => !ratees.includes(q)),
+      wrongQuestions: ratees,
+      date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("sharedQuizzes", JSON.stringify(sharedQuizzes));
+    alert("Votre score a été partagé ! Vous pouvez voir la Communauté.");
+  });
+}
+
+
+    function toggleDoc(i) {
+      let doc = document.getElementById("doc-"+i);
+      doc.style.display = (doc.style.display === "block") ? "none" : "block";
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,45 @@
+
+
+body 
+{
+    display: block;
+     gap: 45px;
+     text-align: center;
+     justify-content: center;
+     align-items: center;
+
+}
+
+.profile-pic {
+    width: 130px;
+    height:  130px;
+    border-radius: 55%;
+    overflow: hidden;
+    border: 3px solid #25D366;
+    background: url('https://randomuser.me/api/portraits/men/32.jpg') center/cover no-repeat;
+    margin-top: 30px;
+    padding:  49px;
+    position: relative;
+}
+
+.user-info {
+    text-align: center;
+    padding: 10px;
+    display: block;
+    width: 30px;
+    height: 30px;
+    top: -38px;
+    position: relative;
+    right: -700px;
+}
+
+.user-name {
+    font-weight: bold;
+    font-size: 26px;
+    color: #222;
+}
+
+.user-email {
+    font-size: 0.95em;
+    color: #cfbfbf;
+}

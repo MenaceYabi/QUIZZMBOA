@@ -1,0 +1,119 @@
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom right, #f4f4f4, #d2e2ff);
+  margin: 0;
+  padding: 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+  background: #121212;
+  color: #ffffff;
+}
+
+.settings-container {
+  max-width: 500px;
+  margin: 50px auto;
+  background-color: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark-mode .settings-container {
+  background-color: #1f1f1f;
+  color: #fff;
+}
+
+.settings-container h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+body.dark-mode .settings-container h1 {
+  color: #fff;
+}
+
+.setting-item {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.setting-item label {
+  font-weight: bold;
+}
+
+.setting-item select,
+.setting-item input[type="checkbox"] {
+  padding: 8px;
+  font-size: 16px;
+}
+
+.setting-item button {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.setting-item button:hover {
+  background-color: #c0392b;
+}
+
+.about {
+  background-color: #ecf0f1;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+}
+
+body.dark-mode .about {
+  background-color: #333;
+  color: #ccc;
+}
+
+.back-btn {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.back-btn button {
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.back-btn button:hover {
+  background-color: #2980b9;
+}
+
+/* Responsive */
+@media screen and (max-width: 600px) {
+  .settings-container {
+    margin: 20px;
+    padding: 15px;
+  }
+
+  .setting-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .setting-item label,
+  .setting-item select,
+  .setting-item input {
+    width: 100%;
+    margin-top: 5px;
+  }
+}

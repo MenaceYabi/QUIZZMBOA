@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Communauté Quiz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #2e026d, #0f0f0f);
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { text-align: center; margin-bottom: 20px; }
+    .community-item {
+      background: #1a1a1a;
+      padding: 15px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .correct { color: #1e7a1e; }
+    .wrong { color: #a32323; }
+    button.replay-btn {
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: orange;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Communauté</h1>
+  <div id="community"></div>
+
+  <script>
+    const communityDiv = document.getElementById("community");
+    const sharedQuizzes = JSON.parse(localStorage.getItem("sharedQuizzes")) || [];
+    
+    sharedQuizzes.reverse().forEach((quiz, index) => {
+      let item = document.createElement("div");
+      item.className = "community-item";
+
+      let html = `<strong>Score: ${quiz.score}/${quiz.total} - ${quiz.date}</strong><br>`;
+      
+      html += "<p>✅ Questions correctes :</p>";
+      quiz.correctQuestions.forEach(q => {
+        html += `<p class="correct">${q.q} | Réponse: ${q.answer}</p>`;
+      });
+
+      html += "<p>❌ Questions ratées :</p>";
+      quiz.wrongQuestions.forEach(q => {
+        html += `<p class="wrong">${q.q} | Bonne réponse: ${q.answer}</p>`;
+      });
+
+      html += `<button class="replay-btn" onclick="replayQuiz(${index})">Rejouer ce quiz</button>`;
+      item.innerHTML = html;
+      communityDiv.appendChild(item);
+    });
+
+    function replayQuiz(index) {
+      localStorage.setItem("replayQuiz", index);
+      window.location.href = "solo.html";
+    }
+  </script>
+</body>
+</html>

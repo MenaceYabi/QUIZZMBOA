@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz - Questions ratées avec documentation</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f0f0f; color: white; }
+    h1 { color: orange; }
+    button { padding: 10px 20px; margin: 10px; border: none; border-radius: 8px; background: orange; color: white; cursor: pointer; }
+    .question-ratee { margin: 10px 0; padding: 10px; background: #222; border-radius: 10px; cursor: pointer; }
+    .doc { margin-top: 15px; padding: 15px; background: #333; border-radius: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <h1>Quiz - Questions ratées</h1>
+  <button onclick="afficherRatees()">Consulter questions ratées</button>
+  
+  <div id="listeRatees"></div>
+
+  <script>
+    // Exemple de questions
+    let questions = [
+      { 
+        q: "Quelle planète est connue comme la planète rouge ?", 
+        reponse: "Mars", 
+        doc: "Mars est surnommée la planète rouge à cause de la présence d’oxyde de fer sur sa surface. Elle possède deux lunes, Phobos et Déimos. C’est la quatrième planète du système solaire. Sa fine atmosphère est principalement composée de dioxyde de carbone. De nombreuses missions spatiales ont pour but d’étudier sa surface et d’y chercher des traces de vie passée ou présente."
+      },
+      { 
+        q: "Quelle est la capitale du Cameroun ?", 
+        reponse: "Yaoundé", 
+        doc: "Yaoundé est la capitale politique du Cameroun depuis 1922. Elle est située dans la région du Centre et compte environ 3 millions d’habitants. Elle abrite les principales institutions politiques du pays, y compris la présidence et l’Assemblée nationale. La ville est connue pour ses collines verdoyantes et son climat relativement tempéré. C’est un centre administratif, culturel et éducatif important."
+      }
+    ];
+
+    // On simule les questions ratées
+    let questionsRatees = [
+      { question: questions[0].q, bonne: questions[0].reponse, doc: questions[0].doc },
+      { question: questions[1].q, bonne: questions[1].reponse, doc: questions[1].doc }
+    ];
+
+    // Afficher la liste des questions ratées
+    function afficherRatees() {
+      let div = document.getElementById("listeRatees");
+      div.innerHTML = "<h2>Questions ratées :</h2>";
+      questionsRatees.forEach((q, index) => {
+        div.innerHTML += `
+          <div class="question-ratee" onclick="afficherDoc(${index})">
+            ❌ ${q.question}
+          </div>
+          <div id="doc-${index}" class="doc">
+            <p><strong>Bonne réponse :</strong> ${q.bonne}</p>
+            <p>${q.doc}</p>
+          </div>
+        `;
+      });
+    }
+
+    // Afficher/masquer la documentation
+    function afficherDoc(index) {
+      let docDiv = document.getElementById("doc-" + index);
+      if (docDiv.style.display === "block") {
+        docDiv.style.display = "none";
+      } else {
+        docDiv.style.display = "block";
+      }
+    }
+
+    <!-- Ajout à showResult() -->
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  let resultDiv = document.getElementById("result");
+  resultDiv.classList.remove("hidden");
+  resultDiv.innerHTML = `
+    <p class="result">Score : ${score} / ${questions.length}</p>
+    <button onclick="showRatees()">Consulter questions ratées</button>
+    <textarea id="comment" placeholder="Ajoutez un petit commentaire..." style="width:100%; margin-top:10px; padding:8px; border-radius:8px;"></textarea>
+    <button id="shareScoreBtn" class="next-btn">Partager mon score</button>
+  `;
+
+  document.getElementById("shareScoreBtn").addEventListener("click", () => {
+    let comment = document.getElementById("comment").value.trim();
+    let sharedQuizzes = JSON.parse(localStorage.getItem("sharedQuizzes")) || [];
+
+    sharedQuizzes.push({
+      score: score,
+      total: questions.length,
+      correctQuestions: questions.filter(q => !ratees.includes(q)),
+      wrongQuestions: ratees,
+      date: new Date().toLocaleString(),
+      comment: comment
+    });
+
+    localStorage.setItem("sharedQuizzes", JSON.stringify(sharedQuizzes));
+    alert("Votre score a été partagé !");
+  });
+}
+
+// Vérifier si on vient d'un replay
+let replayIndex = localStorage.getItem("replayQuiz");
+if(replayIndex !== null) {
+  let sharedQuizzes = JSON.parse(localStorage.getItem("sharedQuizzes"));
+  let quizToReplay = sharedQuizzes[replayIndex];
+  if(quizToReplay) {
+    questions = quizToReplay.correctQuestions.concat(quizToReplay.wrongQuestions);
+  }
+  localStorage.removeItem("replayQuiz");
+}
+
+  </script>
+</body>
+</html>
