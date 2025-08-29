@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Moderne</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url(asset/images/GEOGRAPHIES.jpg);
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      width: 400px;
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    .progress {
+      display: flex;
+      height: 10px;
+      background: #333;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress div {
+      height: 100%;
+    }
+    .question {
+      font-size: 20px;
+      margin: 20px 0;
+    }
+    .answers button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #2e2e2e;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .answers button.correct { background: #1e7a1e; }
+    .answers button.wrong { background: #a32323; }
+    .next-btn {
+      margin-top: 15px;
+      padding: 12px;
+      background: orange;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .hidden { display: none; }
+    .result {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+    .ratee {
+      background: #262626;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .doc {
+      display: none;
+      background: #333;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 5px;
+      font-size: 14px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="progress" id="progressBar"></div>
+    <div id="quiz">
+      <div class="question" id="question">Question ici</div>
+      <div class="answers" id="answers"></div>
+      <button class="next-btn hidden" onclick="nextQuestion()">Suivant</button>
+    </div>
+    <div id="result" class="hidden"></div>
+    <div id="ratees" class="hidden"></div>
+  </div>
+
+  <script>
+   let questions = [
+  {
+    q: "Quelle est la capitale politique du Cameroun ?",
+    options: ["Douala", "Yaoundé", "Garoua", "Bafoussam"],
+    answer: "Yaoundé",
+    doc: "Yaoundé est la capitale politique du Cameroun depuis 1922. Elle est surnommée la 'ville aux sept collines'."
+  },
+  {
+    q: "Quelle est la capitale économique du Cameroun ?",
+    options: ["Yaoundé", "Bafoussam", "Douala", "Kribi"],
+    answer: "Douala",
+    doc: "Douala est la capitale économique du Cameroun. C’est la plus grande ville et elle abrite le principal port du pays."
+  },
+  {
+    q: "Quel est le plus haut sommet du Cameroun ?",
+    options: ["Mont Cameroun", "Mont Oku", "Mont Mandara", "Mont Bana"],
+    answer: "Mont Cameroun",
+    doc: "Le Mont Cameroun culmine à 4 095 m, c’est le plus haut sommet d’Afrique centrale et un volcan actif."
+  },
+  {
+    q: "Combien de régions compte le Cameroun depuis la réforme de 2008 ?",
+    options: ["8", "10", "12", "6"],
+    answer: "10",
+    doc: "Le Cameroun est divisé en 10 régions depuis 2008, remplacant les anciennes provinces."
+  },
+  {
+    q: "Quel fleuve traverse la ville de Yaoundé ?",
+    options: ["Sanaga", "Nyong", "Wouri", "Benoué"],
+    answer: "Nyong",
+    doc: "Le fleuve Nyong traverse Yaoundé et s’étend sur environ 690 km, se jetant dans l’Atlantique."
+  },
+  {
+    q: "Quel est le plus long fleuve du Cameroun ?",
+    options: ["Nyong", "Logone", "Sanaga", "Wouri"],
+    answer: "Sanaga",
+    doc: "La Sanaga est le plus long fleuve du Cameroun avec environ 918 km. Elle est essentielle pour l’hydroélectricité."
+  },
+  {
+    q: "Quelle ville est appelée la capitale du Nord Cameroun ?",
+    options: ["Ngaoundéré", "Maroua", "Garoua", "Banyo"],
+    answer: "Garoua",
+    doc: "Garoua est considérée comme la capitale du Nord Cameroun. Elle est située au bord de la rivière Benoué."
+  },
+  {
+    q: "Quelle région camerounaise est célèbre pour ses chefferies traditionnelles ?",
+    options: ["Centre", "Ouest", "Sud", "Extrême-Nord"],
+    answer: "Ouest",
+    doc: "La région de l’Ouest est célèbre pour ses chefferies Bamiléké, véritables symboles de la tradition et de l’organisation sociale."
+  },
+  {
+    q: "Quelle ville est connue pour ses plages et son tourisme balnéaire ?",
+    options: ["Douala", "Kribi", "Bafoussam", "Bamenda"],
+    answer: "Kribi",
+    doc: "Kribi est réputée pour ses plages de sable blanc et ses chutes de la Lobé qui se jettent directement dans l’océan Atlantique."
+  },
+  {
+    q: "Quelle région abrite le parc national de Waza, célèbre pour sa faune sauvage ?",
+    options: ["Nord", "Extrême-Nord", "Est", "Adamaoua"],
+    answer: "Extrême-Nord",
+    doc: "Le parc national de Waza est situé dans l’Extrême-Nord. Il abrite lions, éléphants, girafes et une grande diversité d’oiseaux."
+  }
+];
+
+    let current = 0;
+    let score = 0;
+    let ratees = [];
+
+    function loadQuestion() {
+      document.getElementById("question").innerText = questions[current].q;
+      let answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+      questions[current].options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(btn, opt);
+        answersDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(button, answer) {
+      let correct = questions[current].answer;
+      let progress = document.getElementById("progressBar");
+      if (answer === correct) {
+        button.classList.add("correct");
+        score++;
+        progress.innerHTML += `<div style="width:${100/questions.length}%; background:green;"></div>`;
+      } else {
+        button.classList.add("wrong");
+        progress.innerHTML += `<div style="width:${100/questions.length}%; background:red;"></div>`;
+        ratees.push(questions[current]);
+      }
+      Array.from(document.getElementById("answers").children).forEach(b => b.disabled = true);
+      document.querySelector(".next-btn").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < questions.length) {
+        loadQuestion();
+        document.querySelector(".next-btn").classList.add("hidden");
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz").classList.add("hidden");
+      let resultDiv = document.getElementById("result");
+      resultDiv.classList.remove("hidden");
+      resultDiv.innerHTML = `
+        <p class="result">Score : ${score} / ${questions.length}</p>
+        <button onclick="showRatees()">Consulter questions ratées</button>
+      `;
+    }
+
+    function showRatees() {
+      let rateeDiv = document.getElementById("ratees");
+      rateeDiv.classList.remove("hidden");
+      rateeDiv.innerHTML = "<h3>Questions ratées :</h3>";
+      ratees.forEach((q, i) => {
+        let block = document.createElement("div");
+        block.className = "ratee";
+        block.innerHTML = `❌ ${q.q}`;
+        block.onclick = () => toggleDoc(i);
+        let doc = document.createElement("div");
+        doc.className = "doc";
+        doc.id = "doc-"+i;
+        doc.innerHTML = `<p><b>Bonne réponse :</b> ${q.answer}</p><p>${q.doc}</p>`;
+        rateeDiv.appendChild(block);
+        rateeDiv.appendChild(doc);
+      });
+    }
+
+    <!-- Ajout dans la fonction showResult() -->
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  let resultDiv = document.getElementById("result");
+  resultDiv.classList.remove("hidden");
+  resultDiv.innerHTML = `
+    <p class="result">Score : ${score} / ${questions.length}</p>
+    <button onclick="showRatees()">Consulter questions ratées</button>
+    <button id="shareScoreBtn" class="next-btn">Partager mon score</button>
+  `;
+
+  // Ajouter l'événement pour partager le score
+  document.getElementById("shareScoreBtn").addEventListener("click", () => {
+    let sharedQuizzes = JSON.parse(localStorage.getItem("sharedQuizzes")) || [];
+
+    sharedQuizzes.push({
+      score: score,
+      total: questions.length,
+      correctQuestions: questions.filter(q => !ratees.includes(q)),
+      wrongQuestions: ratees,
+      date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("sharedQuizzes", JSON.stringify(sharedQuizzes));
+    alert("Votre score a été partagé ! Vous pouvez voir la Communauté.");
+  });
+}
+
+
+    function toggleDoc(i) {
+      let doc = document.getElementById("doc-"+i);
+      doc.style.display = (doc.style.display === "block") ? "none" : "block";
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
+

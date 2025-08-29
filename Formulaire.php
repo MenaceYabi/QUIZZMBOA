@@ -9,28 +9,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" ) {
         $email = $_POST['email']; 
         $telephone = $_POST['telephone'];
         $date_naissance = $_POST['date_naissance'];
-    
-        // Préparer la requête SQL pour insérer les données
-        $stmt = $bdd->prepare("INSERT INTO utilisateurs (Nom, Email, Numerodetelephone, Datedenaissance) VALUES (?,?,?,?)");
-        $stmt->execute([$nom, $email, $telephone, $date_naissance]); 
-           
         
-        // Exécuter la requête
-        if ($stmt) {
-            // Si l'insertion est réussie, rediriger vers la page d'accueil
-            header("Location: index.php");
-            exit();
-        } else {
-            // Si l'insertion échoue, afficher un message d'erreur
-            $error = "Erreur lors de l'inscription. Veuillez réessayer.";
-            $boolerro = true;
+        
+          $stmt = $bdd->prepare("INSERT INTO utilisateurs (Nom, Email, Numerodetelephone, Datedenaissance) VALUES (?,?,?,?)");
+          $stmt->execute([$nom, $email, $telephone, $date_naissance]); 
+           // Préparer la requête SQL pour insérer les données
+        
+        
+          // Exécuter la requête
+          if ($stmt) {
+              // Si l'insertion est réussie, rediriger vers la page d'accueil
+              header("Location: Index.php");
+              exit();
+          } else {
+              // Si l'insertion échoue, afficher un message d'erreur
+              $error = "Erreur lors de l'inscription. Veuillez réessayer.";
+              $boolerro = true;
+          }
         }
+        
     }else {
             // Si le formulaire n'est pas correctement rempli
             $error= "Veuillez remplir tous les champs du formulaire.";
             $boolerro= true;
       }
-    }
+    
   
 ?>
 <!DOCTYPE html>
@@ -42,14 +45,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" ) {
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #f0f2f5;
+       background: #121212;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
     }
     .form-container {
-      background: #fff;
+       background: #1e1e1e;
       padding: 20px;
       border-radius: 12px;
       box-shadow: 0 4px 8px rgba(0,0,0,0.2);
@@ -58,12 +61,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" ) {
     .form-container h2 {
       text-align: center;
       margin-bottom: 20px;
-      color: #2c3e50;
+      color: #f3f4f5ff;
     }
     label {
       font-weight: bold;
       display: block;
       margin-top: 10px;
+      color: white;
     }
     input {
       width: 100%;

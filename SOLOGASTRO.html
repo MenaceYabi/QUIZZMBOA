@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Moderne</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url(asset/images/GASTRO.jpg);
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      width: 400px;
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    .progress {
+      display: flex;
+      height: 10px;
+      background: #333;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress div {
+      height: 100%;
+    }
+    .question {
+      font-size: 20px;
+      margin: 20px 0;
+    }
+    .answers button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #2e2e2e;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .answers button.correct { background: #1e7a1e; }
+    .answers button.wrong { background: #a32323; }
+    .next-btn {
+      margin-top: 15px;
+      padding: 12px;
+      background: orange;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .hidden { display: none; }
+    .result {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+    .ratee {
+      background: #262626;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .doc {
+      display: none;
+      background: #333;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 5px;
+      font-size: 14px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="progress" id="progressBar"></div>
+    <div id="quiz">
+      <div class="question" id="question">Question ici</div>
+      <div class="answers" id="answers"></div>
+      <button class="next-btn hidden" onclick="nextQuestion()">Suivant</button>
+    </div>
+    <div id="result" class="hidden"></div>
+    <div id="ratees" class="hidden"></div>
+  </div>
+
+  <script>
+     let questions = [
+  {
+    q: "Quel plat camerounais est fait à base de pâte de maïs accompagnée de sauces variées ?",
+    options: ["Eru", "Koki", "Ndolé", "Couscous"],
+    answer: "Couscous",
+    doc: "Le couscous au Cameroun désigne une pâte de maïs ou de mil, servie avec diverses sauces (arachide, légumes, viande, poisson)."
+  },
+  {
+    q: "Quel plat camerounais est préparé avec des feuilles de ndolé, des arachides et parfois des crevettes ?",
+    options: ["Eru", "Koki", "Ndolé", "Mbongo Tchobi"],
+    answer: "Ndolé",
+    doc: "Le Ndolé est un plat typique du Cameroun, originaire des Sawa, préparé avec des feuilles amères, des arachides et souvent des crevettes."
+  },
+  {
+    q: "Quel est le nom du gâteau camerounais à base de haricots écrasés et cuits à la vapeur dans des feuilles de bananier ?",
+    options: ["Ekwang", "Kondré", "Koki", "Achu"],
+    answer: "Koki",
+    doc: "Le Koki est un gâteau de haricots (niébé), préparé avec de l’huile rouge et cuit dans des feuilles de bananier."
+  },
+  {
+    q: "Quel plat de la région du Sud-Ouest est préparé avec des feuilles de waterleaf et des épinards, accompagné de fufu ?",
+    options: ["Eru", "Kondré", "Mbongo", "Okok"],
+    answer: "Eru",
+    doc: "Le Eru est un plat de la région du Sud-Ouest du Cameroun, fait avec des feuilles d’Okok (Eru) et du waterleaf, servi avec du fufu ou du gari."
+  },
+  {
+    q: "Quel plat de la région de l’Ouest est préparé avec de la banane plantain et de la viande de chèvre ou porc ?",
+    options: ["Achu", "Kondré", "Eru", "Sanga"],
+    answer: "Kondré",
+    doc: "Le Kondré est un plat traditionnel Bamiléké à base de plantain mûr cuit avec de la viande et des épices locales."
+  },
+  {
+    q: "Quel plat est un mets de l’Ouest préparé avec du taro pilé accompagné d’une sauce jaune ?",
+    options: ["Achu", "Sanga", "Ndolé", "Mbongo"],
+    answer: "Achu",
+    doc: "L’Achu est un plat Bamiléké, fait avec du taro pilé, accompagné d’une sauce jaune à base d’huile rouge, de pierre blanche et d’épices."
+  },
+  {
+    q: "Quel plat est fait avec du macabo râpé, enveloppé dans des feuilles de macabo et cuit à la vapeur ?",
+    options: ["Sanga", "Mbongo", "Ekwang", "Okok"],
+    answer: "Ekwang",
+    doc: "L’Ekwang est un plat de la région du Nord-Ouest et du Sud, préparé avec du macabo râpé roulé dans ses feuilles puis cuit avec de l’huile rouge et du poisson."
+  },
+  {
+    q: "Quel mets combine du maïs, des arachides et des légumes dans un plat typique du Centre-Sud ?",
+    options: ["Mbongo", "Okok", "Sanga", "Kondré"],
+    answer: "Sanga",
+    doc: "Le Sanga est un plat du Centre et du Sud Cameroun préparé avec du maïs, des arachides et des légumes verts."
+  },
+  {
+    q: "Quel plat traditionnel Bassa est à base de poisson noirci avec une sauce très épicée ?",
+    options: ["Mbongo Tchobi", "Ndolé", "Eru", "Achu"],
+    answer: "Mbongo Tchobi",
+    doc: "Le Mbongo Tchobi est un plat Bassa préparé avec du poisson noirci et une sauce épicée à base d’épices locales grillées."
+  },
+  {
+    q: "Quel plat est un mets de la région de l’Est, préparé avec des feuilles d’Okok mélangées aux arachides ?",
+    options: ["Okok", "Kondré", "Ekwang", "Sanga"],
+    answer: "Okok",
+    doc: "L’Okok est un plat des Beti-Bulu, préparé avec des feuilles d’Okok hachées et mélangées à une pâte d’arachides et d’huile de palme."
+  }
+];
+
+
+    let current = 0;
+    let score = 0;
+    let ratees = [];
+
+    function loadQuestion() {
+      document.getElementById("question").innerText = questions[current].q;
+      let answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+      questions[current].options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(btn, opt);
+        answersDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(button, answer) {
+      let correct = questions[current].answer;
+      let progress = document.getElementById("progressBar");
+      if (answer === correct) {
+        button.classList.add("correct");
+        score++;
+        progress.innerHTML += `<div style="width:${100/questions.length}%; background:green;"></div>`;
+      } else {
+        button.classList.add("wrong");
+        progress.innerHTML += `<div style="width:${100/questions.length}%; background:red;"></div>`;
+        ratees.push(questions[current]);
+      }
+      Array.from(document.getElementById("answers").children).forEach(b => b.disabled = true);
+      document.querySelector(".next-btn").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < questions.length) {
+        loadQuestion();
+        document.querySelector(".next-btn").classList.add("hidden");
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz").classList.add("hidden");
+      let resultDiv = document.getElementById("result");
+      resultDiv.classList.remove("hidden");
+      resultDiv.innerHTML = `
+        <p class="result">Score : ${score} / ${questions.length}</p>
+        <button onclick="showRatees()">Consulter questions ratées</button>
+      `;
+    }
+
+    function showRatees() {
+      let rateeDiv = document.getElementById("ratees");
+      rateeDiv.classList.remove("hidden");
+      rateeDiv.innerHTML = "<h3>Questions ratées :</h3>";
+      ratees.forEach((q, i) => {
+        let block = document.createElement("div");
+        block.className = "ratee";
+        block.innerHTML = `❌ ${q.q}`;
+        block.onclick = () => toggleDoc(i);
+        let doc = document.createElement("div");
+        doc.className = "doc";
+        doc.id = "doc-"+i;
+        doc.innerHTML = `<p><b>Bonne réponse :</b> ${q.answer}</p><p>${q.doc}</p>`;
+        rateeDiv.appendChild(block);
+        rateeDiv.appendChild(doc);
+      });
+    }
+
+    <!-- Ajout dans la fonction showResult() -->
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  let resultDiv = document.getElementById("result");
+  resultDiv.classList.remove("hidden");
+  resultDiv.innerHTML = `
+    <p class="result">Score : ${score} / ${questions.length}</p>
+    <button onclick="showRatees()">Consulter questions ratées</button>
+    <button id="shareScoreBtn" class="next-btn">Partager mon score</button>
+  `;
+
+  // Ajouter l'événement pour partager le score
+  document.getElementById("shareScoreBtn").addEventListener("click", () => {
+    let sharedQuizzes = JSON.parse(localStorage.getItem("sharedQuizzes")) || [];
+
+    sharedQuizzes.push({
+      score: score,
+      total: questions.length,
+      correctQuestions: questions.filter(q => !ratees.includes(q)),
+      wrongQuestions: ratees,
+      date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("sharedQuizzes", JSON.stringify(sharedQuizzes));
+    alert("Votre score a été partagé ! Vous pouvez voir la Communauté.");
+  });
+}
+
+
+    function toggleDoc(i) {
+      let doc = document.getElementById("doc-"+i);
+      doc.style.display = (doc.style.display === "block") ? "none" : "block";
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
+

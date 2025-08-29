@@ -6,7 +6,9 @@
   <style>
     body {
       font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(180deg, #2e026d, #0f0f0f);
+      background-image: url(asset/images/Histoire.jpg);
+      background-size: cover;
+      background-repeat: no-repeat;
       color: white;
       display: flex;
       justify-content: center;
@@ -97,45 +99,68 @@
   </div>
 
   <script>
-    let questions = [
-      { q: "Quelle planète est connue comme la planète rouge ?", 
-        options: ["Mars", "Vénus", "Jupiter", "Saturne"], 
-        answer: "Mars",
-        doc: "Mars est appelée planète rouge à cause de l’oxyde de fer. Elle possède deux petites lunes : Phobos et Déimos. Sa surface est rocheuse et couverte de poussière. Elle est la quatrième planète du système solaire. De nombreuses missions spatiales l’explorent pour chercher des traces de vie."
-      },
-      { q: "Quelle est la capitale du Cameroun ?", 
-        options: ["Douala", "Yaoundé", "Garoua", "Bafoussam"], 
-        answer: "Yaoundé",
-        doc: "Yaoundé est la capitale politique du Cameroun. Elle est située dans la région du Centre. Elle abrite les institutions principales comme la présidence. La ville est construite sur plusieurs collines. Elle est aussi un grand centre culturel et éducatif."
-      },
-      {
-        q: "Quel est le plus grand océan du monde ?", 
-        options: ["Atlantique", "Indien", "Arctique", "Pacifique"], 
-        answer: "Pacifique",
-        doc: "L’océan Pacifique est le plus vaste et profond des océans. Il couvre environ 63 millions de km². Il s’étend entre l’Asie, l’Australie et les Amériques. Sa profondeur moyenne est de 4 280 mètres. Il abrite une grande biodiversité marine."
-      },
-      { q: "Quelle est la capitale de la France ?", 
-        options: ["Berlin", "Madrid", "Paris", "Rome"], 
-        answer: "Paris",
-        doc: "Paris est la capitale de la France depuis le 6ème siècle. Elle est connue pour ses monuments emblématiques comme la Tour Eiffel. La ville est un centre culturel, artistique et économique majeur. Elle compte environ 2,1 millions d’habitants dans sa ville intramuros."
-      },
-      {
-        q: "Quel est le plus grand désert du monde ?", 
-        options: ["Sahara", "Gobi", "Kalahari", "Atacama"], 
-        answer: "Sahara",
-        doc: "Le Sahara est le plus grand désert chaud du monde. Il s’étend sur environ 9,2 millions de km². Il couvre plusieurs pays d’Afrique du Nord. Le climat y est extrêmement aride avec très peu de précipitations. Sa faune et sa flore sont adaptées aux conditions désertiques."
-      },
-      { q: "Quel est le plus grand pays du monde ?", 
-        options: ["Canada", "Chine", "Russie", "États-Unis"], 
-        answer: "Russie",
-        doc: "La Russie est le plus grand pays du monde par sa superficie. Elle couvre environ 17,1 millions de km². Elle s’étend sur deux continents : l’Europe et l’Asie. Sa capitale est Moscou. La Russie possède une grande diversité de paysages et de climats."
-      },
-      { q: "Quel est l'élément chimique le plus léger ?", 
-        options: ["Hydrogène", "Hélium", "Lithium", "Béryllium"], 
-        answer: "Hydrogène",
-        doc: "L’hydrogène est l’élément chimique le plus léger et le plus abondant dans l’univers. Il a pour symbole H et un numéro atomique de 1. Il est incolore, inodore et insipide à température ambiante. L’hydrogène est utilisé comme carburant dans les fusées et dans la production d’énergie."
-      }
-    ];
+         let questions = [
+  {
+    q: "En quelle année le Cameroun a-t-il obtenu son indépendance de la France ?",
+    options: ["1960", "1961", "1959", "1972"],
+    answer: "1960",
+    doc: "Le Cameroun a obtenu son indépendance le 1er janvier 1960 avec Ahmadou Ahidjo comme premier président."
+  },
+  {
+    q: "Qui fut le premier président du Cameroun ?",
+    options: ["Paul Biya", "Ahmadou Ahidjo", "John Ngu Foncha", "Ruben Um Nyobè"],
+    answer: "Ahmadou Ahidjo",
+    doc: "Ahmadou Ahidjo est devenu le premier président du Cameroun en 1960 et est resté au pouvoir jusqu'en 1982."
+  },
+  {
+    q: "Quel héros national est surnommé le 'Mpodol' ?",
+    options: ["Um Nyobè", "Félix Moumié", "Ernest Ouandié", "John Ngu Foncha"],
+    answer: "Um Nyobè",
+    doc: "Ruben Um Nyobè, surnommé le Mpodol, était un leader indépendantiste camerounais et secrétaire général de l’UPC."
+  },
+  {
+    q: "Quel événement a eu lieu en 1972 au Cameroun ?",
+    options: ["Réunification", "Proclamation de la République unie", "Indépendance", "Changement de capitale"],
+    answer: "Proclamation de la République unie",
+    doc: "En 1972, le Cameroun adopte une nouvelle constitution instaurant un État unitaire, appelé République unie du Cameroun."
+  },
+  {
+    q: "En quelle année Paul Biya est-il devenu président du Cameroun ?",
+    options: ["1975", "1980", "1982", "1985"],
+    answer: "1982",
+    doc: "Paul Biya est devenu président du Cameroun le 6 novembre 1982 après la démission d’Ahmadou Ahidjo."
+  },
+  {
+    q: "Quelle organisation coloniale a administré le Cameroun après la Première Guerre mondiale ?",
+    options: ["ONU", "Société des Nations", "Union Africaine", "OTAN"],
+    answer: "Société des Nations",
+    doc: "Après la défaite de l’Allemagne en 1919, la Société des Nations confia l’administration du Cameroun à la France et au Royaume-Uni."
+  },
+  {
+    q: "Quelle puissance coloniale a contrôlé le Cameroun avant 1916 ?",
+    options: ["France", "Allemagne", "Portugal", "Royaume-Uni"],
+    answer: "Allemagne",
+    doc: "Le Cameroun était une colonie allemande appelée 'Kamerun' de 1884 à 1916."
+  },
+  {
+    q: "Quel est le nom du parti politique créé en 1948 pour revendiquer l’indépendance ?",
+    options: ["RDA", "UPC", "UNDP", "CPDM"],
+    answer: "UPC",
+    doc: "L’Union des Populations du Cameroun (UPC) fut créée en 1948 et mena la lutte pour l’indépendance."
+  },
+  {
+    q: "Quel leader indépendantiste a été empoisonné à Genève en 1960 ?",
+    options: ["Um Nyobè", "Félix Moumié", "Ernest Ouandié", "Osendé Afana"],
+    answer: "Félix Moumié",
+    doc: "Félix Moumié, leader de l’UPC, a été assassiné par empoisonnement au thallium à Genève en 1960 par les services secrets français."
+  },
+  {
+    q: "Quel pays s’est réuni avec le Cameroun francophone en 1961 ?",
+    options: ["Nigeria", "Cameroun anglophone", "Gabon", "Tchad"],
+    answer: "Cameroun anglophone",
+    doc: "En 1961, le Cameroun anglophone (ancien Cameroun britannique) a rejoint la République du Cameroun, marquant la réunification."
+  }
+];
 
     let current = 0;
     let score = 0;

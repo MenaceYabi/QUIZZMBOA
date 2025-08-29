@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Moderne</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url(asset/images/SOCIO.jpg);
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      width: 400px;
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    .progress {
+      display: flex;
+      height: 10px;
+      background: #333;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress div {
+      height: 100%;
+    }
+    .question {
+      font-size: 20px;
+      margin: 20px 0;
+    }
+    .answers button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #2e2e2e;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .answers button.correct { background: #1e7a1e; }
+    .answers button.wrong { background: #a32323; }
+    .next-btn {
+      margin-top: 15px;
+      padding: 12px;
+      background: orange;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .hidden { display: none; }
+    .result {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+    .ratee {
+      background: #262626;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .doc {
+      display: none;
+      background: #333;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 5px;
+      font-size: 14px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="progress" id="progressBar"></div>
+    <div id="quiz">
+      <div class="question" id="question">Question ici</div>
+      <div class="answers" id="answers"></div>
+      <button class="next-btn hidden" onclick="nextQuestion()">Suivant</button>
+    </div>
+    <div id="result" class="hidden"></div>
+    <div id="ratees" class="hidden"></div>
+  </div>
+
+  <script>
+     let questions = [
+  {
+    q: "Quelle est la langue officielle du Cameroun avec le français ?",
+    options: ["Anglais", "Espagnol", "Allemand", "Portugais"],
+    answer: "Anglais",
+    doc: "Le Cameroun est bilingue : français et anglais sont ses deux langues officielles, héritées de la colonisation."
+  },
+  {
+    q: "Comment appelle-t-on souvent le Cameroun en raison de sa diversité culturelle et géographique ?",
+    options: ["L’Afrique miniature", "Le cœur de l’Afrique", "La perle d’Afrique", "Le géant de l’Afrique"],
+    answer: "L’Afrique miniature",
+    doc: "Le Cameroun est surnommé l’Afrique miniature car il regroupe presque tous les climats, paysages et cultures du continent."
+  },
+  {
+    q: "Quel est l’animal représenté sur l’emblème national du Cameroun ?",
+    options: ["Lion", "Éléphant", "Panthère", "Buffle"],
+    answer: "Lion",
+    doc: "Le lion symbolise la force et le courage du peuple camerounais. Il est aussi l’animal totem du pays."
+  },
+  {
+    q: "Quel est le sport le plus populaire au Cameroun ?",
+    options: ["Basketball", "Football", "Athlétisme", "Lutte"],
+    answer: "Football",
+    doc: "Le football est le sport roi au Cameroun, porté par l’équipe nationale des 'Lions Indomptables'."
+  },
+  {
+    q: "Quel est le surnom de l’équipe nationale de football du Cameroun ?",
+    options: ["Les Panthères", "Les Lions Indomptables", "Les Aigles", "Les Éléphants"],
+    answer: "Les Lions Indomptables",
+    doc: "Les Lions Indomptables représentent le Cameroun dans les compétitions internationales et sont quintuple champions d’Afrique."
+  },
+  {
+    q: "Quel est l’événement sportif international organisé à Yaoundé et Douala en 2022 ?",
+    options: ["CHAN", "Jeux Olympiques", "CAN", "Coupe du Monde"],
+    answer: "CAN",
+    doc: "Le Cameroun a organisé la Coupe d’Afrique des Nations (CAN) en 2022, remportée par le Sénégal."
+  },
+  {
+    q: "Quel est le nom de la monnaie utilisée au Cameroun ?",
+    options: ["Naira", "Franc CFA", "Shilling", "Dollar"],
+    answer: "Franc CFA",
+    doc: "Le Cameroun utilise le franc CFA de la zone CEMAC (XAF)."
+  },
+  {
+    q: "Quel est le média audiovisuel public national du Cameroun ?",
+    options: ["Canal 2", "Équinoxe TV", "CRTV", "Vision 4"],
+    answer: "CRTV",
+    doc: "La Cameroon Radio Television (CRTV) est le média audiovisuel public officiel du Cameroun."
+  },
+  {
+    q: "Quelle grande fête nationale est célébrée le 20 mai ?",
+    options: ["Indépendance", "Réunification", "Fête de l’unité", "Fête du travail"],
+    answer: "Fête de l’unité",
+    doc: "Le 20 mai marque la Fête de l’unité, instaurée en 1972 pour célébrer le passage de l’État fédéral à l’État unitaire."
+  },
+  {
+    q: "Quelle est la devise du Cameroun ?",
+    options: ["Unité, Travail, Justice", "Paix, Travail, Patrie", "Liberté, Égalité, Fraternité", "Unité, Paix, Force"],
+    answer: "Paix, Travail, Patrie",
+    doc: "La devise du Cameroun est 'Paix, Travail, Patrie'. Elle figure sur le blason officiel du pays."
+  }
+];
+
+
+    let current = 0;
+    let score = 0;
+    let ratees = [];
+
+    function loadQuestion() {
+      document.getElementById("question").innerText = questions[current].q;
+      let answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+      questions[current].options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(btn, opt);
+        answersDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(button, answer) {
+      let correct = questions[current].answer;
+      let progress = document.getElementById("progressBar");
+      if (answer === correct) {
+        button.classList.add("correct");
+        score++;
+        progress.innerHTML += `<div style="width:${100/questions.length}%; background:green;"></div>`;
+      } else {
+        button.classList.add("wrong");
+        progress.innerHTML += `<div style="width:${100/questions.length}%; background:red;"></div>`;
+        ratees.push(questions[current]);
+      }
+      Array.from(document.getElementById("answers").children).forEach(b => b.disabled = true);
+      document.querySelector(".next-btn").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < questions.length) {
+        loadQuestion();
+        document.querySelector(".next-btn").classList.add("hidden");
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz").classList.add("hidden");
+      let resultDiv = document.getElementById("result");
+      resultDiv.classList.remove("hidden");
+      resultDiv.innerHTML = `
+        <p class="result">Score : ${score} / ${questions.length}</p>
+        <button onclick="showRatees()">Consulter questions ratées</button>
+      `;
+    }
+
+    function showRatees() {
+      let rateeDiv = document.getElementById("ratees");
+      rateeDiv.classList.remove("hidden");
+      rateeDiv.innerHTML = "<h3>Questions ratées :</h3>";
+      ratees.forEach((q, i) => {
+        let block = document.createElement("div");
+        block.className = "ratee";
+        block.innerHTML = `❌ ${q.q}`;
+        block.onclick = () => toggleDoc(i);
+        let doc = document.createElement("div");
+        doc.className = "doc";
+        doc.id = "doc-"+i;
+        doc.innerHTML = `<p><b>Bonne réponse :</b> ${q.answer}</p><p>${q.doc}</p>`;
+        rateeDiv.appendChild(block);
+        rateeDiv.appendChild(doc);
+      });
+    }
+
+    <!-- Ajout dans la fonction showResult() -->
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  let resultDiv = document.getElementById("result");
+  resultDiv.classList.remove("hidden");
+  resultDiv.innerHTML = `
+    <p class="result">Score : ${score} / ${questions.length}</p>
+    <button onclick="showRatees()">Consulter questions ratées</button>
+    <button id="shareScoreBtn" class="next-btn">Partager mon score</button>
+  `;
+
+  // Ajouter l'événement pour partager le score
+  document.getElementById("shareScoreBtn").addEventListener("click", () => {
+    let sharedQuizzes = JSON.parse(localStorage.getItem("sharedQuizzes")) || [];
+
+    sharedQuizzes.push({
+      score: score,
+      total: questions.length,
+      correctQuestions: questions.filter(q => !ratees.includes(q)),
+      wrongQuestions: ratees,
+      date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("sharedQuizzes", JSON.stringify(sharedQuizzes));
+    alert("Votre score a été partagé ! Vous pouvez voir la Communauté.");
+  });
+}
+
+
+    function toggleDoc(i) {
+      let doc = document.getElementById("doc-"+i);
+      doc.style.display = (doc.style.display === "block") ? "none" : "block";
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
+

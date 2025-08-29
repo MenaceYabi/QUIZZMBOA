@@ -1,4 +1,4 @@
-
+function logout(){ window.location.href='Index.html'; }
 let slides = document.querySelectorAll(".slide");
 let index = 0;
 

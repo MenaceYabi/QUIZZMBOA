@@ -108,7 +108,7 @@ body, html {
 .start-btn {
     position: absolute;
     bottom: 30px;
-    left: 4%;
+    left: 8%;
     transform: translateY(-500%);
     padding: 14px 30px;
     font-size: 1.3rem;

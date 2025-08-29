@@ -9,7 +9,7 @@
 
 /* ====== STYLE GLOBAL ====== */
 body {
-  background: linear-gradient(135deg, #2e026d, #0f0f0f);
+  background:  #121212;
   color: #fff;
   min-height: 100vh;
   display: flex;
@@ -22,7 +22,7 @@ body {
 
 /* ====== BLOC THEME ====== */
 .theme {
-  background: rgba(255, 255, 255, 0.1);
+   background: #1e1e1e;
   border-radius: 20px;
   padding: 30px 25px;
   width: 100%;
